@@ -56,3 +56,18 @@ document.querySelectorAll("[data-info]").forEach((element) => {
   link.textContent = "Zobacz dokument";
   element.replaceChildren(link);
 });
+
+const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
+if (motionPreference.matches && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("entered");
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(
+    ".benefits > div, .problem > *, .content > h2, .preview h2, .card, .sample, .offer, .faq > *",
+  ).forEach((element) => observer.observe(element));
+}
