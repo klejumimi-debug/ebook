@@ -4,25 +4,33 @@ function secureUrl(value) {
   try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password ? url.href : null; }
   catch { return null; }
 }
-const price = offer.cenaPLN;
-const checkout = secureUrl(offer.koszyk);
-const hasPrice = typeof price === "number" && Number.isFinite(price) && price > 0;
-const delivery = typeof offer.dostawa === "string" ? offer.dostawa.trim() : "";
-if (hasPrice) document.querySelector("[data-price]").textContent = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN" }).format(price);
-if (delivery) {
-  document.querySelector("[data-delivery]").textContent = delivery;
-  document.querySelector("[data-delivery-faq]").textContent = delivery;
-}
-if (checkout && hasPrice && delivery) {
-  const button = document.querySelector("[data-checkout]");
-  const link = document.createElement("a");
-  link.href = checkout; link.className = button.className;
-  link.textContent = "Kupuję e-book";
-  link.setAttribute("data-checkout", "");
-  link.setAttribute("aria-describedby", "purchase-status");
-  button.replaceWith(link);
-  document.querySelector("#purchase-status").textContent = "Przejdziesz do koszyka na stronie operatora płatności.";
-}
+const deliveryNotes = [];
+document.querySelectorAll("[data-product]").forEach(card => {
+  const key = card.dataset.product;
+  const variant = offer.warianty?.[key] || {};
+  const price = variant.cenaPLN;
+  const checkout = secureUrl(variant.koszyk);
+  const hasPrice = typeof price === "number" && Number.isFinite(price) && price > 0;
+  const delivery = typeof variant.dostawa === "string" ? variant.dostawa.trim() : "";
+  const button = card.querySelector("[data-checkout]");
+  const priceElement = card.querySelector("[data-price]");
+  const status = card.querySelector("[data-purchase-status]");
+  priceElement.textContent = hasPrice ? new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN" }).format(price) : "Cena wkrótce";
+  if (delivery) {
+    card.querySelector("[data-delivery]").textContent = delivery;
+    deliveryNotes.push(`${key === "podstawowy" ? "Podstawowy" : "Rozszerzony"}: ${delivery}`);
+  }
+  if (checkout && hasPrice && delivery) {
+    const link = document.createElement("a");
+    link.href = checkout; link.className = button.className;
+    link.textContent = key === "podstawowy" ? "Kupuję podstawowy" : "Kupuję rozszerzony";
+    link.setAttribute("data-checkout", "");
+    link.setAttribute("aria-describedby", status.id);
+    button.replaceWith(link);
+    status.textContent = "Przejdziesz do koszyka na stronie operatora płatności.";
+  }
+});
+if (deliveryNotes.length) document.querySelector("[data-delivery-faq]").textContent = deliveryNotes.join(" ");
 const sellerInfo = document.querySelector("[data-seller-info]");
 for (const [key, selector] of [["sprzedawca", "[data-seller]"], ["kontakt", "[data-contact]"]]) {
   if (typeof offer[key] === "string" && offer[key].trim()) {

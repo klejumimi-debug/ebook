@@ -1,6 +1,6 @@
 # Dzisiaj zaczynam
 
-Kolorowa strona sprzedażowa 14-dniowego zeszytu ćwiczeń „Dzisiaj zaczynam”. Publikacja ma 26 stron, przykłady z różnych projektów oraz karty do własnych zapisków.
+Kolorowa strona sprzedażowa 14-dniowego zeszytu ćwiczeń „Dzisiaj zaczynam”. Dostępne są dwie wersje: podstawowa (26 stron, 29 zł) i rozszerzona (52 strony, 39 zł). Rozszerzona zawiera cały program podstawowy oraz pięć wypełnionych przykładów i 15 dodatkowych kart pracy.
 
 ## Hosting
 
@@ -14,13 +14,13 @@ python3 -m http.server 3000 --directory site
 
 ## Uruchomienie zakupu
 
-W pliku `site/oferta.js` uzupełnij:
+W pliku `site/oferta.js` uzupełnij osobno obiekty `warianty.podstawowy` i `warianty.rozszerzony`:
 
 - `cenaPLN`: cena brutto w PLN jako liczba;
 - `koszyk`: publiczny adres HTTPS koszyka tego produktu;
 - `dostawa`: potwierdzony sposób dostawy pliku przez platformę sprzedaży.
 
-Po uzupełnieniu tych trzech danych przycisk „Kupuję e-book” prowadzi do koszyka. Bez nich strona pokazuje informację o przygotowaniu sprzedaży i nie przyjmuje zamówień.
+Cena podstawowego jest ustawiona na 29 zł, rozszerzonego na 39 zł. Każdy wariant ma osobny koszyk i sposób dostawy. Po uzupełnieniu wszystkich trzech danych danego wariantu jego przycisk prowadzi do właściwego koszyka. Można uruchomić jeden wariant niezależnie od drugiego. Bez linku i informacji o dostawie przycisk pozostaje nieaktywny.
 
 W tym samym pliku można podać dane sprzedawcy, kontakt oraz publiczne adresy HTTPS dokumentów sprzedaży. Wartości są publiczne: nie dodawaj haseł ani kluczy API.
 
@@ -28,8 +28,15 @@ Płatność i wydanie pełnego PDF obsługuje podłączona platforma sprzedaży.
 
 ## Materiały
 
-W publicznym katalogu znajdują się okładka, podglądy Dnia 1, Dnia 4 i karty podsumowania oraz bezpłatny fragment PDF (okładka i te trzy strony). **Pełnego e-booka nie dodawaj do publicznego repozytorium ani katalogu `site`.** Prześlij go do platformy, która wydaje plik po potwierdzeniu płatności.
+W publicznym katalogu znajdują się okładka, podglądy Dnia 1, Dnia 4 i karty podsumowania oraz dwa podglądy dodatków (wypełniony przykład filmu i karta zacięcia). Bezpłatny fragment PDF obejmuje sześć stron obu wersji. **Pełnego e-booka nie dodawaj do publicznego repozytorium ani katalogu `site`.** Prześlij go do platformy, która wydaje plik po potwierdzeniu płatności.
 
 Podgląd stron otwiera się w oknie dialogowym, które można zamknąć klawiszem Esc. Układ dostosowuje się do telefonu, tabletu i komputera. Strona obsługuje ograniczenie animacji w ustawieniach systemowych.
 
 Istniejące pliki czcionek Manrope zachowują licencję w `site/assets/Manrope-LICENSE.txt`.
+
+## Pliki produktów
+
+- Podstawowy: `Dzisiaj_zaczynam_Podstawowy.pdf` — 26 stron.
+- Rozszerzony: `Dzisiaj_zaczynam_Rozszerzony.pdf` — 52 strony, zawiera całą podstawową wersję.
+
+Pełne pliki produktów są przekazane właścicielowi poza repozytorium. Przypisz każdy z nich do właściwego koszyka na platformie sprzedaży. Klient kupuje jeden wariant.
