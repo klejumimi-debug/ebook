@@ -1,73 +1,56 @@
-const offer = window.oferta;
-
+"use strict";
+const offer = window.oferta || {};
 function secureUrl(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password ? url.href : null;
-  } catch {
-    return null;
-  }
+  try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password ? url.href : null; }
+  catch { return null; }
 }
-
 const price = offer.cenaPLN;
 const checkout = secureUrl(offer.koszyk);
-const hasPrice = Number.isFinite(price) && price > 0;
-const purchaseButton = document.querySelector("[data-checkout]");
-const purchaseStatus = document.querySelector("#purchase-status");
-const demoDialog = document.querySelector("#demo-dialog");
-
-if (hasPrice) {
-  const format = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN" });
-  document.querySelector("[data-price]").textContent = format.format(price);
+const hasPrice = typeof price === "number" && Number.isFinite(price) && price > 0;
+const delivery = typeof offer.dostawa === "string" ? offer.dostawa.trim() : "";
+if (hasPrice) document.querySelector("[data-price]").textContent = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN" }).format(price);
+if (delivery) {
+  document.querySelector("[data-delivery]").textContent = delivery;
+  document.querySelector("[data-delivery-faq]").textContent = delivery;
 }
-
-if (offer.dostawa) {
-  document.querySelectorAll("[data-delivery]").forEach((element) => {
-    element.textContent = offer.dostawa;
-  });
-}
-
-if (checkout && hasPrice && offer.dostawa.trim()) {
-  const purchaseLink = document.createElement("a");
-  purchaseLink.href = checkout;
-  purchaseLink.className = purchaseButton.className;
-  purchaseLink.innerHTML = purchaseButton.innerHTML;
-  purchaseButton.replaceWith(purchaseLink);
-  document.querySelector("[data-hero-checkout]").href = checkout;
-  purchaseStatus.textContent = "Płatność na stronie operatora koszyka";
-  document.querySelector("[data-demo]").hidden = true;
-} else {
-  purchaseButton.addEventListener("click", () => demoDialog.showModal());
-}
-
-const infoLinks = new Set(["regulamin", "prywatnosc", "prawaKonsumenta"]);
-document.querySelectorAll("[data-info]").forEach((element) => {
-  const key = element.dataset.info;
-  if (!offer[key]) return;
-  if (!infoLinks.has(key)) {
-    element.textContent = offer[key];
-    return;
-  }
-
-  const url = secureUrl(offer[key]);
-  if (!url) return;
+if (checkout && hasPrice && delivery) {
+  const button = document.querySelector("[data-checkout]");
   const link = document.createElement("a");
-  link.href = url;
-  link.textContent = "Zobacz dokument";
-  element.replaceChildren(link);
-});
-
-const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
-if (motionPreference.matches && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add("entered");
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: 0.12 });
-
-  document.querySelectorAll(
-    ".benefits > div, .problem > *, .content > h2, .preview h2, .card, .sample, .offer, .faq > *",
-  ).forEach((element) => observer.observe(element));
+  link.href = checkout; link.className = button.className;
+  link.textContent = "Kupuję e-book";
+  link.setAttribute("data-checkout", "");
+  link.setAttribute("aria-describedby", "purchase-status");
+  button.replaceWith(link);
+  document.querySelector("#purchase-status").textContent = "Przejdziesz do koszyka na stronie operatora płatności.";
 }
+const sellerInfo = document.querySelector("[data-seller-info]");
+for (const [key, selector] of [["sprzedawca", "[data-seller]"], ["kontakt", "[data-contact]"]]) {
+  if (typeof offer[key] === "string" && offer[key].trim()) {
+    document.querySelector(selector).textContent = offer[key]; sellerInfo.hidden = false;
+  }
+}
+const legal = document.querySelector("[data-legal]");
+for (const [key, label] of [["regulamin", "Regulamin"], ["prywatnosc", "Polityka prywatności"], ["prawaKonsumenta", "Prawa konsumenta"]]) {
+  const url = secureUrl(offer[key]); if (!url) continue;
+  const link = document.createElement("a"); link.href = url; link.textContent = label;
+  legal.append(link); sellerInfo.hidden = false;
+}
+const dialog = document.querySelector("#preview-dialog");
+let lastPreview = null;
+document.querySelectorAll("[data-preview]").forEach(link => {
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof dialog.showModal !== "function") return;
+    event.preventDefault(); lastPreview = link;
+    const image = document.querySelector("#preview-image");
+    image.src = link.href; image.alt = link.dataset.caption;
+    document.querySelector("#preview-caption").textContent = link.dataset.caption;
+    dialog.showModal(); document.body.style.overflow = "hidden";
+    dialog.scrollTop = 0;
+  });
+});
+dialog.addEventListener("close", () => { document.body.style.overflow = ""; lastPreview?.focus({ preventScroll: true }); });
+dialog.addEventListener("click", event => {
+  if (event.target !== dialog) return;
+  const rect = dialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+});

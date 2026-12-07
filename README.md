@@ -1,26 +1,35 @@
-# Po próbnej maturze z matematyki
+# Dzisiaj zaczynam
 
-Polskojęzyczna strona sprzedażowa jednego PDF. Działa jako statyczna witryna i nie wymaga instalacji zależności.
+Kolorowa strona sprzedażowa 14-dniowego zeszytu ćwiczeń „Dzisiaj zaczynam”. Publikacja ma 26 stron, przykłady z różnych projektów oraz karty do własnych zapisków.
 
-## Podgląd
+## Hosting
 
-W katalogu repozytorium uruchom:
+Strona jest statyczna i nie wymaga instalacji zależności ani budowania. Dotychczasowy `netlify.toml` nadal wskazuje katalog `site`. Na innym hostingu udostępnij zawartość `site` jako katalog główny.
+
+Lokalny podgląd:
 
 ```bash
-python3 -m http.server 3000 --bind 0.0.0.0 --directory site
+python3 -m http.server 3000 --directory site
 ```
 
-Strona odpowiada pod adresem `http://127.0.0.1:3000/`. Katalog `site` jest całym katalogiem publikacji.
+## Uruchomienie zakupu
 
-## Włączenie sprzedaży
+W pliku `site/oferta.js` uzupełnij:
 
-1. Dodaj e-book do platformy takiej jak Naffy lub Easycart. Prześlij pełny PDF wyłącznie do platformy i skonfiguruj wydanie pliku po potwierdzeniu płatności.
-2. W [site/oferta.js](site/oferta.js) wpisz cenę brutto jako liczbę w `cenaPLN`, publiczny adres HTTPS koszyka w `koszyk` oraz potwierdzony sposób dostawy w `dostawa`. Przycisk w sekcji oferty zacznie prowadzić do płatności, gdy wszystkie trzy pola będą uzupełnione.
-3. W tym samym pliku uzupełnij `sprzedawca` i `kontakt` oraz wstaw adresy HTTPS udostępnionych dokumentów w polach `regulamin`, `prywatnosc` i `prawaKonsumenta`.
-4. Sprawdź zgodność ceny na stronie i w koszyku. Zweryfikuj przekierowanie oraz dostęp do PDF po płatności, korzystając z trybu testowego operatora, jeśli go udostępnia.
+- `cenaPLN`: cena brutto w PLN jako liczba;
+- `koszyk`: publiczny adres HTTPS koszyka tego produktu;
+- `dostawa`: potwierdzony sposób dostawy pliku przez platformę sprzedaży.
 
-W katalogu publikacji są tylko okładka oraz obrazy stron 2, 9 i 25. Pełny PDF nie należy do repozytorium.
+Po uzupełnieniu tych trzech danych przycisk „Kupuję e-book” prowadzi do koszyka. Bez nich strona pokazuje informację o przygotowaniu sprzedaży i nie przyjmuje zamówień.
 
-## Publikacja
+W tym samym pliku można podać dane sprzedawcy, kontakt oraz publiczne adresy HTTPS dokumentów sprzedaży. Wartości są publiczne: nie dodawaj haseł ani kluczy API.
 
-W Netlify zaimportuj repozytorium. Plik `netlify.toml` wskazuje `site` jako katalog publikacji. Witryna nie wymaga polecenia budowania. Na innym hostingu statycznym opublikuj zawartość `site` jako katalog główny witryny.
+Płatność i wydanie pełnego PDF obsługuje podłączona platforma sprzedaży. Strona sama nie sprawdza transakcji ani nie wysyła e-booka. Sprawdź cenę, przekierowanie i dostawę w trybie testowym operatora przed uruchomieniem sprzedaży.
+
+## Materiały
+
+W publicznym katalogu znajdują się okładka, podglądy Dnia 1, Dnia 4 i karty podsumowania oraz bezpłatny fragment PDF (okładka i te trzy strony). **Pełnego e-booka nie dodawaj do publicznego repozytorium ani katalogu `site`.** Prześlij go do platformy, która wydaje plik po potwierdzeniu płatności.
+
+Podgląd stron otwiera się w oknie dialogowym, które można zamknąć klawiszem Esc. Układ dostosowuje się do telefonu, tabletu i komputera. Strona obsługuje ograniczenie animacji w ustawieniach systemowych.
+
+Istniejące pliki czcionek Manrope zachowują licencję w `site/assets/Manrope-LICENSE.txt`.

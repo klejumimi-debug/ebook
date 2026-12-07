@@ -1,8 +1,8 @@
-// Uzupełnij dane na podstawie PDF i ustawień produktu na platformie sprzedaży.
+// Publiczne dane oferty. Nie umieszczaj tutaj haseł ani kluczy API.
 window.oferta = {
   cenaPLN: null,
-  koszyk: "", // Wklej tutaj pełny adres HTTPS publicznego koszyka, np. z Naffy lub Easycart.
-  dostawa: "",
+  koszyk: "", // Publiczny adres HTTPS koszyka produktu.
+  dostawa: "", // Potwierdzony sposób wydania PDF przez platformę sprzedaży.
   sprzedawca: "",
   kontakt: "",
   regulamin: "",
