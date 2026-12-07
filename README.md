@@ -20,7 +20,7 @@ W pliku `site/oferta.js` uzupełnij osobno obiekty `warianty.podstawowy` i `wari
 - `koszyk`: publiczny adres HTTPS koszyka tego produktu;
 - `dostawa`: potwierdzony sposób dostawy pliku przez platformę sprzedaży.
 
-Cena podstawowego jest ustawiona na 29 zł, rozszerzonego na 39 zł. Każdy wariant ma osobny koszyk i sposób dostawy. Po uzupełnieniu wszystkich trzech danych danego wariantu jego przycisk prowadzi do właściwego koszyka. Można uruchomić jeden wariant niezależnie od drugiego. Bez linku i informacji o dostawie przycisk pozostaje nieaktywny.
+Cena podstawowego jest ustawiona na 29 zł, rozszerzonego na 39 zł. Przycisk „Dodaj do koszyka” dodaje wybrany wariant do koszyka na stronie i nie przekierowuje do płatności. Klient ogląda podsumowanie, może zmienić wersję lub usunąć produkt. Dopiero „Przejdź do płatności” w koszyku prowadzi do publicznego adresu HTTPS wskazanego w `koszyk` danego wariantu. Ten ostatni przycisk jest aktywny po uzupełnieniu ceny, linku i sposobu dostawy. Można uruchomić jeden wariant niezależnie od drugiego.
 
 W tym samym pliku można podać dane sprzedawcy, kontakt oraz publiczne adresy HTTPS dokumentów sprzedaży. Wartości są publiczne: nie dodawaj haseł ani kluczy API.
 
@@ -40,3 +40,11 @@ Istniejące pliki czcionek Manrope zachowują licencję w `site/assets/Manrope-L
 - Rozszerzony: `Dzisiaj_zaczynam_Rozszerzony.pdf` — 52 strony, zawiera całą podstawową wersję.
 
 Pełne pliki produktów są przekazane właścicielowi poza repozytorium. Przypisz każdy z nich do właściwego koszyka na platformie sprzedaży. Klient kupuje jeden wariant.
+
+## Koszyk na stronie
+
+- Koszyk mieści jeden wariant e-booka, po jednym egzemplarzu. Rozszerzony zawiera całą wersję podstawową, dlatego zakup obu nie jest wymagany.
+- Ponowne dodanie tej samej wersji nie zwiększa ilości. Dodanie innej zamienia poprzednią i pokazuje jasny komunikat.
+- Nagłówek pokazuje licznik. Koszyk można otworzyć bez dodawania produktu, zamknąć klawiszem Esc, zmienić wariant lub opróżnić.
+- W przeglądarce zapisywany jest wyłącznie identyfikator wariantu pod kluczem `dzisiaj-zaczynam-cart-v1`. Cena jest każdorazowo odczytywana z konfiguracji oferty. Gdy pamięć przeglądarki jest zablokowana, koszyk działa do odświeżenia strony.
+- Koszyk nie przetwarza płatności, nie pobiera danych karty i nie potwierdza transakcji. Pełny PDF wydaje platforma sprzedaży po potwierdzeniu płatności.
